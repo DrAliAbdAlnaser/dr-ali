@@ -53,9 +53,10 @@ p{margin:0 0 .8em;max-width:62ch}img{max-width:100%;display:block}
 .house path,.house rect{stroke-dasharray:240;stroke-dashoffset:240;animation:draw 1.8s .2s ease forwards}
 .house rect{animation-delay:1.4s;fill-opacity:0;animation:draw 1s 1.4s forwards,fill .6s 2.2s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}@keyframes fill{to{fill-opacity:1}}
-.name{font-size:clamp(44px,8vw,92px);margin:0;line-height:1;display:flex;flex-wrap:wrap;gap:0 .25em}
-.name span{display:inline-block;opacity:0;transform:translateY(40px) rotate(4deg);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+.name{font-size:clamp(44px,8vw,92px);margin:0;line-height:1.05;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 .25em}
+.name span{display:inline-block;color:#e3c47c;background:linear-gradient(100deg,#b8913f,#f1d996 45%,#d6b267 60%,#a07d35);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-bottom:.08em;opacity:0;transform:translateY(40px) rotate(4deg);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes up{to{opacity:1;transform:none}}
+.arname{font-family:"El Messiri",serif;font-size:clamp(22px,3vw,30px);color:var(--ink);margin-top:10px;opacity:0;animation:up .8s 1s forwards}
 .role{display:flex;align-items:center;gap:14px;margin:14px 0 6px;color:var(--gold);font-weight:700;letter-spacing:.18em;font-size:clamp(13px,1.6vw,17px);opacity:0;animation:up .8s 1.2s forwards}
 .role::before,.role::after{content:"";height:1px;width:42px;background:var(--gold)}
 .tagline{display:inline-block;margin-top:14px;font-family:"El Messiri",serif;font-size:clamp(22px,3.2vw,34px);color:#14110d;padding:8px 22px;background:linear-gradient(100deg,#b8913f,#f1d996 50%,#c79d4b);clip-path:polygon(2% 8%,99% 0,97% 92%,0 100%);opacity:0;animation:brush 1s 1.6s cubic-bezier(.2,.8,.2,1) forwards}
@@ -112,7 +113,8 @@ p{margin:0 0 .8em;max-width:62ch}img{max-width:100%;display:block}
 <div class="hgrid">
 <div>
 <svg class="house" viewBox="0 0 200 110" fill="none" stroke="#d6b267" stroke-width="5" stroke-linejoin="round"><path d="M10 70 100 10l90 60"/><path d="M34 54v52"/><rect x="88" y="42" width="24" height="24" fill="#d6b267"/></svg>
-<h1 class="name en gold" id="nm"></h1>
+<h1 class="name en" id="nm" aria-label="Dr Ali Abd Alnaser"><span style="animation-delay:.35s">Dr</span><span style="animation-delay:.5s">Ali</span><span style="animation-delay:.65s">Abd</span><span style="animation-delay:.8s">Alnaser</span></h1>
+<div class="arname">د. علي عبد الناصر</div>
 <div class="role en">REAL ESTATE ADVISOR</div>
 <div class="tagline">قرارك العقاري بيبدأ من المعلومة الصح</div>
 <div class="loc">المنيا · مصر — سكني، تجاري، أراضي، استثمار</div>
@@ -342,7 +344,7 @@ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const fmt=n=>Math.round(n).toLocaleString('en-US');
 
 /* name letters */
-$('nm').innerHTML=['Dr','Ali','Abd','Alnaser'].map((w,i)=>`<span style="animation-delay:${.35+i*.15}s">${w}</span>`).join('');
+
 
 /* icons */
 const I={home:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>',shop:'<path d="M3 9h18l-2-5H5z"/><path d="M5 9v11h14V9"/><path d="M10 20v-6h4v6"/>',land:'<path d="M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>',villa:'<path d="M2 12 12 4l10 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-5h6v5"/>',office:'<rect x="5" y="3" width="14" height="18"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/>',chart:'<path d="M4 20V14M10 20V10M16 20V6M22 4l-6 2"/>',talk:'<path d="M4 5h16v11H9l-5 4z"/>',search:'<circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',pen:'<path d="M4 20h4L20 8l-4-4L4 16z"/>'};
